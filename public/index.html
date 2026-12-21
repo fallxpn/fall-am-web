@@ -1,0 +1,118 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FALL AM — Preset Alight Motion 5MB & XML</title>
+<style>
+:root{--bg:#fff7e8;--ink:#191423;--pink:#ff8fb3;--mint:#8fe3c0;--sky:#9fd8ff;--yellow:#ffd166;--card:#fffdf7}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:3px solid var(--ink);display:flex;gap:14px;align-items:center;padding:12px 18px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.5px}.logo span{background:var(--pink);border:3px solid var(--ink);border-radius:10px;padding:1px 8px;box-shadow:3px 3px 0 var(--ink)}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:3px solid var(--ink);background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+nav button.on{background:var(--yellow)}main{max-width:1120px;margin:auto;padding:22px 16px 60px}
+.hero{border:3px solid var(--ink);border-radius:26px;background:linear-gradient(135deg,var(--sky),var(--mint));box-shadow:8px 8px 0 var(--ink);padding:34px}
+.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.02;margin:8px 0}.badge{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:18px}
+.card h3{margin:4px 0 8px}.muted{color:#5b5468}section{display:none}section.on{display:block}
+input,select,textarea{width:100%;border:3px solid var(--ink);border-radius:14px;padding:12px;font:inherit;background:#fff;margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}
+.btn{border:3px solid var(--ink);border-radius:14px;background:var(--pink);font-weight:900;padding:12px 20px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.btn.alt{background:var(--mint)}.btn.sky{background:var(--sky)}
+.chip{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;margin:3px;background:#fff;cursor:pointer;font-weight:700}
+.result{white-space:pre-wrap;word-break:break-word;background:#191423;color:#d8ffe9;border-radius:16px;padding:16px;max-height:420px;overflow:auto;font-size:13px}
+iframe{width:100%;height:640px;border:3px solid var(--ink);border-radius:20px;background:#000}
+a{color:#6d28d9;font-weight:800}.item{border-bottom:2px dashed #cbb;padding:10px 0}
+@media(max-width:640px){.hero{padding:22px}iframe{height:520px}}
+</style></head><body>
+<header><div class="logo">FALL <span>AM</span></div><nav id="nav">
+<button data-t="home" class="on">Beranda</button><button data-t="cari">Cari Preset</button><button data-t="finder">Finder Link</button>
+<button data-t="player">Player / Render</button><button data-t="preset">Preset Siap</button><button data-t="docs">Docs API</button></nav></header>
+<main>
+<section id="home" class="on">
+ <div class="hero"><span class="badge">Gratis · Tanpa login</span>
+ <h1>Cari preset Alight Motion, langsung render di browser.</h1>
+ <p>Tempel link TikTok, YouTube, Instagram, atau ketik judul lagu. Ambil link preset 5MB & XML, ganti foto/video/audio, lalu ekspor MP4 dari player.</p>
+ <div class="row"><button class="btn" onclick="go('cari')">Cari Preset</button><button class="btn alt" onclick="go('player')">Coba Player</button><button class="btn sky" onclick="go('finder')">Finder Link</button></div></div>
+ <div class="grid">
+  <div class="card"><h3>Cari dari lagu</h3><p class="muted">Ketik judulnya saja, saran pencarian muncul otomatis.</p></div>
+  <div class="card"><h3>Render via web</h3><p class="muted">Preset XML diputar di player, ganti media, ekspor MP4 60 FPS.</p></div>
+  <div class="card"><h3>Download sound</h3><p class="muted">Ambil audio/video dari link sumber buat bahan edit.</p></div>
+  <div class="card"><h3>Tanpa login</h3><p class="muted">Tidak ada akun, langsung pakai. Menu terpisah biar rapi.</p></div>
+ </div>
+ <div class="card" style="margin-top:18px"><h3>Cara pakai</h3><p>01 Cari lagu/link → 02 Pilih video → 03 Ambil link 5MB/XML → 04 Render di player.</p></div>
+</section>
+
+<section id="cari"><h2>Cari Preset</h2>
+ <div class="card"><div class="row"><input id="q" placeholder="Judul lagu, contoh: negoro angin" oninput="suggest()">
+ <select id="platform" style="flex:0 0 150px"><option value="tiktok">TikTok</option><option value="youtube">YouTube</option></select>
+ <button class="btn" onclick="search()">Cari</button></div><div id="sug"></div><div id="searchOut"></div></div>
+</section>
+
+<section id="finder"><h2>Finder Link Preset</h2>
+ <div class="card"><input id="findUrl" placeholder="Tempel link TikTok / YouTube / Instagram">
+ <div class="row"><select id="mode"><option value="fast">Fast</option><option value="deep">Deep</option></select>
+ <button class="btn" onclick="find()">Ambil Link Preset</button></div><div id="findOut"></div></div>
+</section>
+
+<section id="player"><h2>Player / Render</h2>
+ <div class="card"><input id="alight" placeholder="Link preset 5MB (alightcreative.com/am/share/...)">
+ <div class="row"><select id="res"><option>720</option><option selected>1080</option><option>2160</option></select>
+ <button class="btn" onclick="play()">Putar / Render</button></div>
+ <p class="muted">Di player: ganti foto/video/audio lalu ekspor MP4. Kalau iframe diblokir, buka link player di tab baru.</p>
+ <div id="playerOut"></div><iframe id="frame" title="Player preset AM"></iframe></div>
+ <div class="card" style="margin-top:16px"><h3>Ganti media di XML lokal</h3>
+ <input type="file" id="xmlFile" accept=".xml">
+ <div class="row"><input id="imgName" placeholder="Nama file foto pengganti"><input id="audName" placeholder="Nama file audio pengganti"></div>
+ <button class="btn alt" onclick="replaceXml()">Proses XML</button> <span id="xmlOut"></span></div>
+</section>
+
+<section id="preset"><h2>Preset Siap Pakai</h2><div class="card"><button class="btn" onclick="presets()">Muat Preset</button><div id="presetOut"></div></div></section>
+
+<section id="docs"><h2>Docs API</h2><div class="card">
+<p>Endpoint lokal web ini (proxy API publik pusat):</p>
+<div class="result">GET /api/suggest?q=negoro
+GET /api/search?q=negoro+angin&p=tiktok
+GET /api/find?url=&lt;link video&gt;&mode=fast|deep
+GET /api/presets
+GET /api/player-url?alight=&lt;link 5MB&gt;&res=1080
+GET /api/media-url?url=&lt;link video&gt;
+POST /api/replace-media {xml,image,video,audio}
+POST /api/xml-info {xml}</div>
+<p class="muted">Tanpa login/cookie. Hormati hak kreator preset; jangan jual ulang preset orang.</p></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function go(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+async function api(p){const r=await fetch(p);const d=await r.json();if(!r.ok||d.ok===false)throw new Error(d.error||r.status);return d}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let sugT;function suggest(){clearTimeout(sugT);sugT=setTimeout(async()=>{const q=$('q').value.trim();if(q.length<2)return $('sug').innerHTML='';
+ try{const d=await api('/api/suggest?q='+encodeURIComponent(q));
+ $('sug').innerHTML=(d.list||[]).map(s=>`<span class="chip" onclick="document.getElementById('q').value='${esc(s).replace(/'/g,"\\'")}';search()">${esc(s)}</span>`).join('')}catch(e){}},350)}
+async function search(){$('searchOut').innerHTML='Mencari...';
+ try{const d=await api('/api/search?q='+encodeURIComponent($('q').value)+'&p='+$('platform').value);
+ const items=d.items||d.results||d.data||[];
+ $('searchOut').innerHTML=items.length?items.map(i=>`<div class="item"><b>${esc(i.title||i.name||'Video')}</b><br>
+ <span class="muted">${esc(i.author||i.username||'')}</span> <a href="${esc(i.url||i.link||'#')}" target="_blank">Buka video</a>
+ <button class="chip" onclick="document.getElementById('findUrl').value='${esc(i.url||i.link||'')}';go('finder');find()">Ambil preset</button></div>`).join('')
+ :'<div class="result">'+esc(JSON.stringify(d,null,2))+'</div>'}catch(e){$('searchOut').innerHTML='Gagal: '+esc(e.message)}}
+async function find(){$('findOut').innerHTML='Mencari link preset...';
+ try{const d=await api('/api/find?mode='+$('mode').value+'&url='+encodeURIComponent($('findUrl').value));
+ const links=d.links||[];
+ $('findOut').innerHTML=(links.length?links.map(l=>`<div class="item"><b>${esc(l.type.toUpperCase())}</b> <a href="${esc(l.url)}" target="_blank">${esc(l.url)}</a>
+ ${l.type==='5mb'?`<button class="chip" onclick="document.getElementById('alight').value='${esc(l.url)}';go('player');play()">Render</button>`:''}</div>`).join('')
+ :'<p>Link preset tidak ketemu di video ini. Coba video lain / mode deep.</p>')
+ +'<div class="result">'+esc(JSON.stringify(d.data,null,2).slice(0,3000))+'</div>'}catch(e){$('findOut').innerHTML='Gagal: '+esc(e.message)}}
+async function play(){try{const d=await api('/api/player-url?res='+$('res').value+'&alight='+encodeURIComponent($('alight').value));
+ $('frame').src=d.url;$('playerOut').innerHTML=`<p><a href="${esc(d.url)}" target="_blank">Buka player di tab baru / ekspor MP4</a></p>`}catch(e){$('playerOut').textContent=e.message}}
+async function presets(){$('presetOut').innerHTML='Memuat...';
+ try{const d=await api('/api/presets');const items=d.presets||[];
+ $('presetOut').innerHTML=items.map(p=>`<div class="item"><b>${esc(p.title||p.name)}</b>
+ <span class="muted">${esc((p.projects&&p.projects[0]&&p.projects[0].aspect)||'')}</span>
+ ${p.link?`<button class="chip" onclick="document.getElementById('alight').value='${esc(p.link)}';go('player');play()">Render</button>`:''}</div>`).join('')||'Kosong'}
+ catch(e){$('presetOut').innerHTML='Gagal: '+esc(e.message)}}
+async function replaceXml(){const f=$('xmlFile').files[0];if(!f)return $('xmlOut').textContent='Pilih file XML dulu';
+ const xml=await f.text();const r=await fetch('/api/replace-media',{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({xml,image:$('imgName').value,audio:$('audName').value})});const d=await r.json();
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d.xml],{type:'text/xml'}));a.download='preset-fall.xml';a.textContent='Download XML hasil';
+ $('xmlOut').innerHTML=`Terganti ${d.replaced} media. `;$('xmlOut').appendChild(a)}
+</script></body></html>
